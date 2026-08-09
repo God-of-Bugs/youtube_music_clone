@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Music Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+<div class="app-container">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-left">
+            <span class="material-icons menu-icon">menu</span>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="26" height="26">
+                    <path fill="#ff0000" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+                </svg>
+                <span class="logo-text">Music</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <div class="search-bar">
+                <span class="material-icons search-icon">search</span>
+                <input id="search-input" type="text" placeholder="Search songs, albums, artists">
+            </div>
+        </div>
+        <div class="nav-right">
+            <span class="material-icons nav-icon">cast</span>
+            <div class="profile-pic">M</div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <a href="#" class="sidebar-item active">
+                <span class="material-icons">home</span>
+                <span>Home</span>
+            </a>
+            <a href="#" class="sidebar-item">
+                <span class="material-icons-outlined">explore</span>
+                <span>Explore</span>
+            </a>
+            <a href="#" class="sidebar-item">
+                <span class="material-icons-outlined">library_books</span>
+                <span>Library</span>
+            </a>
+            <hr class="sidebar-divider">
+            <button class="new-playlist-btn">
+                <span class="material-icons">add</span>
+                <span>New playlist</span>
+            </button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <!-- Chips -->
+            <div class="chips-container">
+                <span class="chip active">Energize</span>
+                <span class="chip">Workout</span>
+                <span class="chip">Relax</span>
+                <span class="chip">Commute</span>
+                <span class="chip">Focus</span>
+            </div>
+
+            <!-- Loading -->
+            <div id="loading" class="loading-spinner">
+                <div class="spinner"></div>
+                <span>Loading music...</span>
+            </div>
+
+            <!-- Listen Again -->
+            <section class="music-section">
+                <h2>Listen again</h2>
+                <div class="music-grid" id="music-grid"></div>
+            </section>
+
+            <!-- Quick Picks -->
+            <section class="music-section" style="margin-top:40px">
+                <h2>Quick picks</h2>
+                <div class="quick-picks-grid" id="quick-grid"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PLAYER BAR -->
+    <footer class="player-bar">
+        <div class="player-left">
+            <div class="current-track-img" id="player-img"></div>
+            <div class="track-info">
+                <div class="track-title" id="player-title">Select a song</div>
+                <div class="track-artist" id="player-artist">—</div>
+            </div>
+            <span class="material-icons-outlined icon-btn">thumb_up_off_alt</span>
+            <span class="material-icons-outlined icon-btn">thumb_down_off_alt</span>
+        </div>
+
+        <div class="player-center">
+            <div class="player-controls">
+                <span class="material-icons icon-btn ctrl-icon">shuffle</span>
+                <span class="material-icons icon-btn ctrl-icon">skip_previous</span>
+                <span class="material-icons play-main-btn" id="main-play-btn">play_circle_filled</span>
+                <span class="material-icons icon-btn ctrl-icon">skip_next</span>
+                <span class="material-icons icon-btn ctrl-icon">repeat</span>
+            </div>
+            <div class="progress-container">
+                <span class="time-label" id="current-time">0:00</span>
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                    <div class="progress-thumb" id="progress-thumb"></div>
+                </div>
+                <span class="time-label" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <span class="material-icons icon-btn ctrl-icon">lyrics</span>
+            <span class="material-icons icon-btn ctrl-icon">queue_music</span>
+            <span class="material-icons icon-btn ctrl-icon">volume_up</span>
+            <div class="volume-bar">
+                <div class="volume-fill"></div>
+            </div>
+            <span class="material-icons icon-btn ctrl-icon">expand_less</span>
+        </div>
+    </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
