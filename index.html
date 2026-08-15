@@ -11,13 +11,16 @@
 </head>
 <body>
 <div class="app-container">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
     <!-- NAVBAR -->
     <header class="navbar">
         <div class="nav-left">
-            <span class="material-icons menu-icon">menu</span>
+            <button class="menu-btn" id="menu-btn">
+                <span class="material-icons">menu</span>
+            </button>
             <div class="logo">
-                <svg viewBox="0 0 24 24" width="26" height="26">
+                <svg viewBox="0 0 24 24" width="24" height="24">
                     <path fill="#ff0000" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
                 </svg>
                 <span class="logo-text">Music</span>
@@ -25,20 +28,19 @@
         </div>
         <div class="nav-center">
             <div class="search-bar">
-                <span class="material-icons search-icon">search</span>
+                <span class="material-icons">search</span>
                 <input id="search-input" type="text" placeholder="Search songs, albums, artists">
             </div>
         </div>
         <div class="nav-right">
-            <span class="material-icons nav-icon">cast</span>
+            <button class="icon-circle-btn"><span class="material-icons">cast</span></button>
             <div class="profile-pic">M</div>
         </div>
     </header>
 
     <div class="main-layout">
-
         <!-- SIDEBAR -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <a href="#" class="sidebar-item active">
                 <span class="material-icons">home</span>
                 <span>Home</span>
@@ -58,10 +60,8 @@
             </button>
         </aside>
 
-        <!-- MAIN CONTENT -->
+        <!-- CONTENT -->
         <main class="content">
-
-            <!-- Chips -->
             <div class="chips-container">
                 <span class="chip active">Energize</span>
                 <span class="chip">Workout</span>
@@ -70,68 +70,68 @@
                 <span class="chip">Focus</span>
             </div>
 
-            <!-- Loading -->
             <div id="loading" class="loading-spinner">
                 <div class="spinner"></div>
                 <span>Loading music...</span>
             </div>
 
-            <!-- Listen Again -->
             <section class="music-section">
-                <h2>Listen again</h2>
-                <div class="music-grid" id="music-grid"></div>
-            </section>
-
-            <!-- Quick Picks -->
-            <section class="music-section" style="margin-top:40px">
                 <h2>Quick picks</h2>
                 <div class="quick-picks-grid" id="quick-grid"></div>
             </section>
 
+            <section class="music-section" style="margin-top:32px">
+                <h2>Listen again</h2>
+                <div class="music-grid" id="music-grid"></div>
+            </section>
         </main>
     </div>
 
-    <!-- PLAYER BAR -->
+    <!-- PLAYER BAR — YT Music style -->
     <footer class="player-bar">
+        <!-- Left: track info -->
         <div class="player-left">
-            <div class="current-track-img" id="player-img"></div>
+            <div class="player-thumb" id="player-img"></div>
             <div class="track-info">
                 <div class="track-title" id="player-title">Select a song</div>
                 <div class="track-artist" id="player-artist">—</div>
             </div>
-            <span class="material-icons-outlined icon-btn">thumb_up_off_alt</span>
-            <span class="material-icons-outlined icon-btn">thumb_down_off_alt</span>
+            <button class="icon-circle-btn sm"><span class="material-icons-outlined">thumb_up_off_alt</span></button>
+            <button class="icon-circle-btn sm"><span class="material-icons-outlined">thumb_down_off_alt</span></button>
         </div>
 
+        <!-- Center: controls + progress -->
         <div class="player-center">
             <div class="player-controls">
-                <span class="material-icons icon-btn ctrl-icon">shuffle</span>
-                <span class="material-icons icon-btn ctrl-icon">skip_previous</span>
-                <span class="material-icons play-main-btn" id="main-play-btn">play_circle_filled</span>
-                <span class="material-icons icon-btn ctrl-icon">skip_next</span>
-                <span class="material-icons icon-btn ctrl-icon">repeat</span>
+                <button class="icon-circle-btn sm"><span class="material-icons">shuffle</span></button>
+                <button class="icon-circle-btn sm"><span class="material-icons">skip_previous</span></button>
+                <button class="play-btn-main" id="main-play-btn">
+                    <span class="material-icons">play_circle_filled</span>
+                </button>
+                <button class="icon-circle-btn sm"><span class="material-icons">skip_next</span></button>
+                <button class="icon-circle-btn sm"><span class="material-icons">repeat</span></button>
             </div>
-            <div class="progress-container">
-                <span class="time-label" id="current-time">0:00</span>
+            <div class="progress-row">
+                <span class="time" id="current-time">0:00</span>
                 <div class="progress-bar" id="progress-bar">
                     <div class="progress-fill" id="progress-fill"></div>
-                    <div class="progress-thumb" id="progress-thumb"></div>
+                    <div class="progress-dot" id="progress-dot"></div>
                 </div>
-                <span class="time-label" id="total-time">0:00</span>
+                <span class="time" id="total-time">0:00</span>
             </div>
         </div>
 
+        <!-- Right: extra controls -->
         <div class="player-right">
-            <span class="material-icons icon-btn ctrl-icon">lyrics</span>
-            <span class="material-icons icon-btn ctrl-icon">queue_music</span>
-            <span class="material-icons icon-btn ctrl-icon">volume_up</span>
-            <div class="volume-bar">
-                <div class="volume-fill"></div>
+            <button class="icon-circle-btn sm"><span class="material-icons">lyrics</span></button>
+            <button class="icon-circle-btn sm"><span class="material-icons">queue_music</span></button>
+            <button class="icon-circle-btn sm"><span class="material-icons">volume_up</span></button>
+            <div class="volume-slider">
+                <div class="volume-fill" style="width:70%"></div>
             </div>
-            <span class="material-icons icon-btn ctrl-icon">expand_less</span>
+            <button class="icon-circle-btn sm"><span class="material-icons">expand_less</span></button>
         </div>
     </footer>
-
 </div>
 <script src="script.js"></script>
 </body>
